@@ -1,0 +1,35 @@
+[package]
+name = "gpui-hotkey"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+license = "Apache-2.0"
+description = "Zero-fork cross-platform global hotkeys for official GPUI 0.3 (macOS Carbon, Windows Win32, Linux X11)"
+repository = "https://github.com/freefcw/gpui-hotkey"
+readme = "README.md"
+keywords = ["gpui", "hotkey", "shortcut", "desktop", "keyboard"]
+categories = ["gui", "os"]
+
+[features]
+default = ["gpui"]
+gpui = ["dep:gpui"]
+
+[dependencies]
+async-channel = "2"
+gpui = { version = "0.3", default-features = false, optional = true }
+thiserror = "2"
+
+[target.'cfg(any(target_os = "linux", target_os = "freebsd"))'.dependencies]
+x11rb = "0.13"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+gpui = { version = "0.3", default-features = false, features = ["font-kit", "wayland", "x11", "windows-manifest"] }
+gpui_platform = { version = "0.3", features = ["runtime_shaders", "wayland", "x11"] }
